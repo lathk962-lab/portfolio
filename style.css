@@ -1,0 +1,312 @@
+@import url('https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Miss+Fajardose&display=swap');
+
+:root {
+    --bg: #FCE7EF;
+    --bg-soft: #F7D2E0;
+    --text: #A4133C;
+    --accent: #D96C91;
+    --line: rgba(164, 19, 60, 0.15);
+    --script: "Miss Fajardose", cursive;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: "IM Fell English", serif;
+    font-size: 18px;
+    line-height: 1.5;
+}
+
+a {
+    color: var(--text);
+    text-decoration: none;
+}
+
+a:hover {
+    color: var(--accent);
+}
+
+.site-header,
+footer {
+    display: flex;
+    justify-content: space-between;
+    padding: 24px 5%;
+}
+
+.site-header {
+    align-items: center;
+    border-bottom: 1px solid var(--line);
+}
+
+footer {
+    border-top: 1px solid var(--line);
+    font-size: 15px;
+}
+
+.logo {
+    font-family: var(--script);
+    font-size: 42px;
+    line-height: 1;
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+
+.small-heading {
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 18px;
+}
+
+.intro {
+    min-height: 460px;
+    padding: 105px 8% 90px;
+}
+
+.intro h1 {
+    font-family: var(--script);
+    font-size: clamp(76px, 11vw, 150px);
+    font-weight: normal;
+    line-height: 0.85;
+}
+
+.intro-text {
+    margin-top: 28px;
+    font-size: 20px;
+}
+
+.scroll-link {
+    display: inline-block;
+    margin-top: 42px;
+    font-size: 14px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.about-section {
+    padding: 75px 8%;
+    background-color: var(--bg-soft);
+}
+
+.about-section p:last-child {
+    max-width: 650px;
+    line-height: 1.8;
+}
+
+.about-section h2,
+.section-heading h2 {
+    font-family: var(--script);
+    font-size: 76px;
+    font-weight: normal;
+    line-height: 1;
+    margin-bottom: 18px;
+}
+
+.projects-section {
+    padding: 85px 5%;
+}
+
+.section-heading {
+    margin-bottom: 65px;
+}
+
+.work-section {
+    margin-bottom: 85px;
+}
+
+.work-section h2 {
+    font-family: var(--script);
+    font-size: 58px;
+    font-weight: normal;
+    line-height: 1;
+    margin-bottom: 25px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--line);
+}
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 35px 20px;
+}
+
+.project-card {
+    display: block;
+    min-width: 0;
+}
+
+.project-card img {
+    display: block;
+    width: 100%;
+    height: 290px;
+    object-fit: cover;
+    background-color: var(--bg-soft);
+    border-radius: 8px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.3s ease;
+}
+
+.project-card h3 {
+    font-size: 21px;
+    font-weight: normal;
+    margin-top: 13px;
+}
+
+.project-card p {
+    color: var(--accent);
+    font-size: 14px;
+    margin-top: 3px;
+}
+
+.project-card.is-active img {
+    transform: translateY(-8px);
+    opacity: 0.85;
+    box-shadow: 0 10px 20px rgba(164, 19, 60, 0.18);
+}
+
+.js .project-card,
+.js .image-grid figure {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 1.2s ease, transform 1.2s ease;
+}
+
+.js .project-card.visible,
+.js .image-grid figure.visible {
+    opacity: 1;
+    transform: none;
+}
+
+
+.project-page {
+    padding: 65px 5% 90px;
+}
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 45px;
+    font-size: 16px;
+}
+
+.project-title {
+    font-family: var(--script);
+    font-size: clamp(68px, 9vw, 115px);
+    font-weight: normal;
+    line-height: 0.9;
+    margin-bottom: 10px;
+}
+
+.project-category {
+    color: var(--accent);
+    font-size: 16px;
+    margin-bottom: 45px;
+}
+
+.image-grid {
+    column-count: 3;
+    column-gap: 16px;
+}
+
+.image-grid figure {
+    break-inside: avoid;
+    margin-bottom: 16px;
+}
+
+.image-grid img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: auto 4 / 5;
+    background-color: var(--bg-soft);
+    border-radius: 2px;
+}
+
+
+
+@media (max-width: 800px) {
+    .project-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .image-grid {
+        column-count: 2;
+    }
+
+    .project-card img {
+        height: 250px;
+    }
+}
+
+@media (max-width: 550px) {
+    .site-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+    }
+
+    nav {
+        gap: 22px;
+    }
+
+    .intro {
+        min-height: 380px;
+        padding: 85px 6%;
+    }
+
+    .about-section {
+        padding: 60px 6%;
+    }
+
+    .projects-section,
+    .project-page {
+        padding: 65px 6%;
+    }
+
+    .project-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .image-grid {
+        column-count: 1;
+    }
+
+    .project-card img {
+        height: 300px;
+    }
+
+    footer {
+        padding: 22px 6%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .js .project-card,
+    .js .image-grid figure,
+    .project-card img {
+        transition: none;
+    }
+
+    .js .project-card,
+    .js .image-grid figure {
+        opacity: 1;
+        transform: none;
+    }
+}
